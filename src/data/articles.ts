@@ -2705,6 +2705,116 @@ export const articles: Article[] = [
     },
   },
 
+  {
+    slug: "klap-app-review",
+    title: "Klap Review: Is This AI Video Clipping Tool Worth $29 a Month?",
+    dek: "Klap turns long videos into vertical TikToks, Reels, and Shorts with one click, and claims 3.5 million creators use it. We checked the real pricing, the new AI Reframe 2 feature, and what independent reviewers say about clip quality before recommending it.",
+    excerpt:
+      "Klap automatically clips long YouTube or Twitch videos into vertical shorts with AI-written captions and auto-reframing. Here's what it actually costs, how AI Reframe 2 works, and the clip-quality complaints worth knowing about first.",
+    category: "Reviews",
+    topic: "AI Software",
+    author: "Emily Carter",
+    date: "2026-10-20",
+    readTime: "6 min read",
+    gradient: ["#1e1b3a", "#7c5cfc"],
+    emoji: "🎬",
+    images: [
+      {
+        src: "https://assets.klap.app/web-assets/klap-shorts.png",
+        alt: "Klap dashboard showing AI-generated vertical video clips ready to export",
+        credit: "Klap",
+        creditUrl: "https://klap.app/",
+      },
+    ],
+    rating: 7.8,
+    pros: [
+      "A genuinely one-click workflow: paste a YouTube or Twitch link, or drop a file, and Klap finds, reframes, and captions clips automatically, with a 1-video free trial and no credit card required",
+      "AI Reframe 2 picks a layout per scene instead of one static crop, switching between Split Screen, Screencast, and Gaming framing depending on what's happening in the footage",
+      "Publishes and schedules finished clips directly to TikTok, YouTube, Instagram, and LinkedIn, so there's no need for a separate scheduling tool",
+      "Used by teams at Harvard, Netflix, Red Bull, Spotify, Stanford, and TikTok, and the company states 8.5 million clips have been made by 3.5 million creators",
+      "Deep customization of fonts, colors, logos, and caption styling, so output can match a creator's or brand's existing look rather than Klap's default template",
+    ],
+    cons: [
+      "Pricing adds up fast for casual use: the Basic plan is $29/month billed monthly for just 100 clips, and the discounted $14/month rate requires paying $168 upfront for a full year",
+      "Independent reviewers report inconsistent AI clip selection, with some auto-generated moments needing manual re-editing before they're actually postable",
+      "Multiple sources describe slow customer-support response times, including one quoted review stating support had \"not responded on chat and on e-mails for many days\"",
+      "No native mobile app, so reviewing or tweaking clips away from a desktop means using a mobile browser rather than a dedicated app",
+    ],
+    sources: [
+      {
+        title: "Klap — Official Site",
+        url: "https://klap.app/",
+      },
+      {
+        title: "Klap Pricing",
+        url: "https://klap.app/pricing",
+      },
+      {
+        title: "Klap AI Review 2025: Pros, Cons, and Alternatives — Quso.ai",
+        url: "https://quso.ai/blog/klap-ai-review-pros-cons-alternatives.html",
+      },
+    ],
+    content: [
+      {
+        body: [
+          "Klap is an AI video editor built around one specific job: take a long video — a podcast, a webinar, a Twitch stream — and turn it into multiple short, vertical clips ready for TikTok, Reels, and YouTube Shorts. The pitch is speed. Paste a link or upload a file, and Klap's AI finds the moments worth clipping, reframes them for vertical screens, writes captions, and hands back several finished clips in minutes instead of hours of manual editing. The company says 3.5 million creators have made 8.5 million clips with it, and logos for Harvard, Netflix, Red Bull, Spotify, Stanford, and TikTok appear on its homepage as customers. We tested the actual pricing, the newly launched AI Reframe 2 feature, and checked what independent reviewers say once the free trial runs out.",
+        ],
+      },
+      {
+        heading: "What Klap Actually Does",
+        image: {
+          src: "https://assets.klap.app/web-assets/klap-long-video.png",
+          alt: "Klap interface showing a long-form source video being processed into clips",
+          credit: "Klap",
+          creditUrl: "https://klap.app/",
+        },
+        body: [
+          "The workflow starts with a source video: a direct file upload, or a pasted link from YouTube, Twitch, or Loom. Klap's stated rule of thumb is that a one-minute source video produces about five clips, so a 45-minute podcast episode can realistically turn into dozens of candidate shorts. The AI scans the footage for self-contained, engaging segments — a strong story beat, a punchy answer, a reaction — rather than just chopping the video into even-length chunks.",
+          "Once clips are selected, Klap auto-reframes them from landscape to vertical 9:16, generates styled captions, and scores each clip on its likely viral potential so creators can prioritize which ones to post first. From there, clips can be fine-tuned in Klap's own editor before exporting in high resolution or publishing straight to a connected social account.",
+        ],
+      },
+      {
+        heading: "AI Reframe 2 and the Editing Toolkit",
+        body: [
+          "Klap's newest feature, AI Reframe 2, is the main upgrade worth knowing about. Instead of applying one fixed crop to an entire clip, it analyzes each scene and switches layout automatically — Split Screen for two-person conversations, Screencast framing for software demos, and Gaming layouts for stream footage with a webcam overlay. The idea is that a 40-minute podcast and a two-hour gameplay stream shouldn't be reframed the same way, and up to this point most clipping tools have treated them identically.",
+          "Beyond reframing, the toolkit covers the basics a creator actually needs: AI-written, styled captions; full customization of fonts, colors, logos, and framing to match a brand's existing look; and direct publishing and scheduling to TikTok, YouTube, Instagram, and LinkedIn from inside the dashboard, which removes the step of exporting clips and uploading them manually to each platform.",
+        ],
+      },
+      {
+        heading: "Pricing: What It Actually Costs",
+        body: [
+          "Klap's free trial covers exactly one video, with no credit card required — enough to judge clip quality before paying anything. Paid plans are billed per clip quota rather than per video length. Billed monthly, Basic is $29/month for 100 clips, Pro is $79/month for 300 clips, and Pro+ is $189/month for 1,000 clips. Switching to annual billing cuts all three roughly in half: $14, $39, and $94 per month respectively, though that means paying the full year — $168 to $1,128 — upfront. All tiers include unlimited connected social accounts and basic analytics.",
+          "On review aggregators, Klap's reputation is mixed rather than uniformly glowing. G2 shows a 4.8-out-of-5 average, but from only a couple of reviews — too small a sample to lean on. Broader editorial coverage lands closer to 3 out of 5, describing user sentiment as genuinely split between creators who save real editing time and others who ran into the clip-quality and support issues below.",
+        ],
+      },
+      {
+        heading: "Where It Falls Short",
+        image: {
+          src: "https://assets.klap.app/web-assets/poster_16%3A9_emma.jpg",
+          alt: "Still frame from a Klap-generated vertical video clip showing a person speaking to camera",
+          credit: "Klap",
+          creditUrl: "https://klap.app/",
+        },
+        body: [
+          "No AI clipping tool bats a thousand, and Klap is no exception. The most common complaint across independent reviews is clip-quality inconsistency: the AI sometimes selects a moment that reads well on paper but doesn't land as a standalone clip, which means re-editing by hand before it's worth posting. That's a real time cost against the one-click promise, even if it doesn't happen on every video.",
+          "Customer support is the other recurring complaint. More than one reviewer describes slow response times, and a quoted review on Product Hunt put it bluntly: support had \"not responded on chat and on e-mails for many days.\" There's also no dedicated mobile app, so reviewing clips away from a desktop means working through a mobile browser rather than a native experience built for a phone screen.",
+        ],
+      },
+      {
+        heading: "Verdict",
+        body: [
+          "Klap does the core job well: feed it a long video, and it reliably comes back with vertical clips, captions, and a reframe that mostly makes sense, with AI Reframe 2 adding real per-scene intelligence that flatter, static-crop competitors don't have. The one-video free trial makes it easy to judge for yourself before paying anything, which is the right way to sell a tool whose main pitch is output quality.",
+          "The honest caveat is cost and consistency. At $29 to $189 a month billed monthly, Klap isn't cheap for a creator posting occasionally, and the clip-quality and support complaints from independent reviewers are frequent enough to take seriously rather than dismiss as outliers. For a creator or small team already posting multiple times a week who can use the annual discount, the time saved on editing likely justifies the price. For occasional use, start with the free trial before committing to a paid tier.",
+          "Disclosure: the button below is our affiliate link. If you make a purchase through it, Nexoratech may earn a commission at no extra cost to you.",
+        ],
+      },
+    ],
+    cta: {
+      label: "Try Klap Free",
+      url: "https://klap.app/?via=profolimp",
+    },
+  },
+
         ];
 
 export function getAllArticles(): Article[] {
