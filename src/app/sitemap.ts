@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
 import { getAllArticles } from "@/data/articles";
+import { CATEGORIES, TOPICS } from "@/lib/curation";
 import { SITE_URL } from "@/lib/site";
 
-const CATEGORY_SLUGS = ["reviews", "news", "best-picks"];
-const TOPIC_SLUGS = ["laptops", "phones", "audio", "ai-software", "lifestyle"];
+const CATEGORY_SLUGS = CATEGORIES.map((c) => c.slug);
+const TOPIC_SLUGS = TOPICS.map((t) => t.slug);
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const articles = getAllArticles();
