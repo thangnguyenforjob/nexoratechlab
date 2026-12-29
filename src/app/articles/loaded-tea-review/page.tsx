@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
-import { getArticleBySlug, getRelatedArticles } from "@/data/articles";
-import Breadcrumb from "@/components/Breadcrumb";
-import CategoryPill from "@/components/CategoryPill";
+import { getArticleBySlug } from "@/data/articles";
+import { KeepReading, Sources } from "@/components/ArticleFooter";
+import ArticleHeader from "@/components/ArticleHeader";
 import RatingBadge from "@/components/RatingBadge";
-import { ArticleCard } from "@/components/ArticleCard";
+import { sizedSrc } from "@/lib/curation";
 
 const SLUG = "loaded-tea-review";
 const CTA_URL = "https://www.theloadedteashop.com/PROFOLIMP58749";
@@ -45,14 +45,6 @@ export function generateMetadata(): Metadata {
       images: image ? [image] : undefined,
     },
   };
-}
-
-function formatDate(date: string) {
-  return new Date(date).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
 }
 
 type Reason = {
@@ -285,153 +277,15 @@ export default function LoadedTeaReviewPage() {
   const article = getArticleBySlug(SLUG);
   if (!article) return null;
 
-  const related = getRelatedArticles(article);
-  const categoryHref = `/${article.category.toLowerCase().replace(" ", "-")}`;
-  const heroImage = article.images?.[0];
-
   return (
-    <article className="lta-root mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-      <style>{`
-.lta-root{--lta-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--lta-serif:Georgia,'Times New Roman',serif;--lta-text:#1c2430;--lta-muted:#7a6a8c;--lta-accent:#3f0791;--lta-accent2:#f702ad;--lta-green:#16a34a;--lta-red:#c0392b;--lta-light:#f6ecff;--lta-border:#eccbf0;--lta-dark-bg:#2a0a5c;color:var(--lta-text)}
-.lta-wrap{font-family:var(--lta-sans)}
-.lta-article-tag{display:inline-block;background:var(--lta-accent);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:2px;margin-bottom:16px}
-.lta-hero h1{font-family:var(--lta-serif);line-height:1.25}
-.lta-hero-image{width:100%;border-radius:10px;overflow:hidden;margin-bottom:10px;box-shadow:0 4px 20px rgba(15,37,68,.14)}
-.lta-hero-image img{width:100%;object-fit:cover;max-height:440px}
-.lta-hero-image-caption{font-size:12px;color:var(--lta-muted);text-align:center;margin-bottom:26px;font-style:italic}
-.lta-intro-text{font-family:var(--lta-serif);font-size:17px;line-height:1.85;margin-bottom:16px}
-.lta-intro-text strong{color:var(--lta-accent)}
-.lta-note-box{background:#fffbea;border-left:4px solid #f5a623;padding:14px 18px;font-size:14px;margin-bottom:8px;border-radius:0 4px 4px 0}
-.lta-rainbow-bar{height:4px;background:linear-gradient(90deg,#901afd,var(--lta-accent2),#ff8a3d,var(--lta-green));margin:32px 0;border-radius:2px}
-.lta-reason-section{margin:32px 0}
-.lta-reason-number-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lta-accent2);margin-bottom:12px;display:flex;align-items:center;gap:10px}
-.lta-reason-number-label::before{content:'';display:inline-block;width:28px;height:2px;background:var(--lta-accent2)}
-.lta-reason-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;border:1px solid var(--lta-border);border-radius:8px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.06)}
-.lta-reason-grid.lta-img-left .lta-reason-img{order:1}
-.lta-reason-grid.lta-img-left .lta-reason-text{order:2}
-.lta-reason-grid.lta-img-right .lta-reason-text{order:1}
-.lta-reason-grid.lta-img-right .lta-reason-img{order:2}
-.lta-reason-img{background:#f6ecff;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;overflow:hidden;position:relative}
-.lta-reason-img.lta-has-photo img{width:100%;height:100%;min-height:260px;object-fit:cover}
-.lta-reason-text{padding:28px 26px;background:#fff;display:flex;flex-direction:column;justify-content:center}
-.lta-reason-title{font-family:var(--lta-serif);font-size:clamp(16px,2vw,20px);font-weight:700;line-height:1.3;color:#0f1b2d;margin-bottom:14px}
-.lta-reason-body-text{font-size:14.5px;line-height:1.78;color:#2a2a2a}
-.lta-reason-body-text p{margin-bottom:12px}
-.lta-reason-body-text p:last-child{margin-bottom:0}
-.lta-highlight-box{background:var(--lta-light);border:1px solid var(--lta-border);border-left:4px solid var(--lta-accent);padding:14px 16px;margin:14px 0 0;border-radius:0 6px 6px 0;font-size:13.5px;line-height:1.6}
-.lta-highlight-box strong{color:var(--lta-accent)}
-.lta-stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:20px 0 0}
-.lta-stat-card{background:var(--lta-light);border:1px solid var(--lta-border);padding:20px 14px;text-align:center}
-.lta-stat-num{font-family:var(--lta-serif);font-size:34px;font-weight:700;color:var(--lta-accent);line-height:1}
-.lta-stat-label{font-size:12px;color:var(--lta-muted);margin-top:6px;line-height:1.45}
-.lta-cta-box{background:linear-gradient(135deg,var(--lta-dark-bg),var(--lta-accent));color:#fff;border-radius:8px;padding:28px 24px;text-align:center;margin:32px 0}
-.lta-cta-headline{font-family:var(--lta-serif);font-size:20px;font-weight:700;margin-bottom:14px}
-.lta-cta-btn{display:inline-block;background:var(--lta-accent2);color:#fff !important;text-decoration:none;padding:16px 40px;border-radius:4px;font-size:16px;font-weight:700;transition:opacity .15s}
-.lta-cta-btn:hover{opacity:.88}
-.lta-cta-sub{font-size:12px;opacity:.75;margin-top:10px}
-.lta-section-heading{font-family:var(--lta-serif);font-size:24px;font-weight:700;text-align:center;margin:8px 0 24px;color:#0f1b2d}
-.lta-testimonial{background:var(--lta-light);border:1px solid var(--lta-border);border-radius:8px;padding:24px;margin-bottom:16px}
-.lta-t-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.lta-t-avatar{width:48px;height:48px;border-radius:50%;background:#e3c6f5;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:var(--lta-accent);flex-shrink:0}
-.lta-t-name{font-weight:700;font-size:15px}
-.lta-t-meta{font-size:12px;color:var(--lta-muted)}
-.lta-t-stars{color:#f5a623;font-size:13px;margin-top:2px}
-.lta-t-body{font-size:14.5px;line-height:1.75;margin-bottom:14px}
-.lta-t-result{background:#fff;border:1px solid #b8dfc8;border-left:4px solid var(--lta-green);border-radius:0 6px 6px 0;padding:12px 16px;font-size:14px;font-style:italic;color:var(--lta-green);font-weight:600;line-height:1.5}
-.lta-product-dark{background:var(--lta-dark-bg);color:#fff;border-radius:10px;padding:32px 26px;margin:36px 0}
-.lta-product-dark-title{font-family:var(--lta-serif);font-size:22px;font-weight:700;text-align:center;margin-bottom:22px}
-.lta-feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.lta-feature-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:16px 14px;display:flex;align-items:flex-start;gap:12px}
-.lta-feature-icon{font-size:20px;flex-shrink:0}
-.lta-feature-text-title{font-weight:700;font-size:13.5px;margin-bottom:3px}
-.lta-feature-text-desc{font-size:12.5px;color:#e3c6f5;line-height:1.5}
-.lta-two-paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
-.lta-path{border-radius:8px;padding:22px 20px}
-.lta-path-bad{background:#fff5f5;border:1px solid #f0c0be}
-.lta-path-good{background:#f0faf4;border:1px solid #b8dfc8}
-.lta-path-title{font-family:var(--lta-serif);font-size:15px;font-weight:700;margin-bottom:14px}
-.lta-path-bad .lta-path-title{color:var(--lta-red)}
-.lta-path-good .lta-path-title{color:var(--lta-green)}
-.lta-path-list{list-style:none;font-size:13.5px;line-height:1.7}
-.lta-path-list li{margin-bottom:10px;display:flex;gap:8px;align-items:flex-start}
-.lta-check{color:var(--lta-green);font-weight:700}
-.lta-cross{color:var(--lta-red);font-weight:700}
-.lta-promo-box{background:#fff;border:2px solid var(--lta-accent2);border-radius:10px;padding:30px 24px;text-align:center;margin:36px 0}
-.lta-promo-flavor{font-size:12.5px;color:var(--lta-muted);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:10px}
-.lta-promo-price-row{display:flex;align-items:baseline;justify-content:center;gap:12px;margin-bottom:6px}
-.lta-promo-old{font-size:20px;color:var(--lta-muted);text-decoration:line-through}
-.lta-promo-new{font-family:var(--lta-serif);font-size:40px;font-weight:700;color:var(--lta-accent)}
-.lta-promo-save{display:inline-block;background:#fdecea;color:var(--lta-red);font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;margin-bottom:20px}
-.lta-guarantee-box{background:var(--lta-light);border:1px dashed var(--lta-accent2);border-radius:10px;padding:26px 24px;text-align:center;margin:28px 0}
-.lta-guarantee-icon{font-size:30px;margin-bottom:10px}
-.lta-guarantee-badge{width:84px;height:auto;margin:0 auto 12px;display:block}
-.lta-guarantee-title{font-family:var(--lta-serif);font-size:17px;font-weight:700;margin-bottom:8px;color:var(--lta-accent)}
-.lta-guarantee-text{font-size:13.5px;color:#3a3a3a;max-width:520px;margin:0 auto;line-height:1.6}
-.lta-final-cta{background:linear-gradient(135deg,var(--lta-dark-bg),var(--lta-accent));color:#fff;border-radius:10px;padding:40px 24px;text-align:center;margin:36px 0}
-.lta-final-cta h2{font-family:var(--lta-serif);font-size:26px;font-weight:700;margin-bottom:16px;line-height:1.3}
-.lta-disclosure{background:#f6f7f9;border-radius:6px;padding:14px 16px;margin:28px 0;font-size:12px;color:var(--lta-muted);line-height:1.7}
-@media(max-width:640px){
-  .lta-reason-grid{grid-template-columns:1fr}
-  .lta-reason-grid.lta-img-left .lta-reason-img{order:1}
-  .lta-reason-grid.lta-img-left .lta-reason-text{order:2}
-  .lta-reason-grid.lta-img-right .lta-reason-img{order:1}
-  .lta-reason-grid.lta-img-right .lta-reason-text{order:2}
-  .lta-reason-img{min-height:200px}
-  .lta-stats-row{grid-template-columns:1fr}
-  .lta-two-paths{grid-template-columns:1fr}
-  .lta-feature-grid{grid-template-columns:1fr}
-  .lta-promo-new{font-size:32px}
-}
-      `}</style>
-
-      <div className="lta-wrap">
-        <Breadcrumb
-          items={[
-            { label: article.category, href: categoryHref },
-            { label: article.title },
-          ]}
-        />
-
-        <div className="mt-4 flex items-center gap-3">
-          <CategoryPill category={article.category} />
-          <span className="text-xs font-semibold uppercase tracking-wide text-muted">
-            {article.topic}
-          </span>
-        </div>
-
-        <div className="lta-hero mt-4">
-          <span className="lta-article-tag">Reader Favorite · Nutrition</span>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-            {article.title}
-          </h1>
-          <p className="mt-3 text-lg text-muted">{article.dek}</p>
-
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-muted">
-            <span className="font-semibold text-foreground">{article.author}</span>
-            <span>·</span>
-            <span>{formatDate(article.date)}</span>
-            <span>·</span>
-            <span>{article.readTime}</span>
-          </div>
-
-          {article.rating !== undefined && (
-            <div className="mt-6">
-              <RatingBadge rating={article.rating} />
-            </div>
-          )}
-
-          {heroImage && (
-            <>
-              <div className="lta-hero-image mt-6">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={heroImage.src} alt={heroImage.alt} loading="eager" />
-              </div>
-              <div className="lta-hero-image-caption">
-                The Loaded Tea Shop&rsquo;s lineup — real photo from theloadedteashop.com
-              </div>
-            </>
-          )}
-
+    <>
+      <article>
+        <ArticleHeader article={article} />
+        <div className="wrap art solo">
+          <div className="body">
+            {article.rating !== undefined && <RatingBadge rating={article.rating} />}
+            <div className="lta">
+        <div className="lta-hero">
           <p className="lta-intro-text">
             For almost a year, my &ldquo;treat myself&rdquo; ritual was the same: drive fifteen
             minutes to the nutrition club near my office, wait in a line of cars, and hand over
@@ -606,42 +460,13 @@ export default function LoadedTeaReviewPage() {
           results and experiences may vary.
         </div>
 
-        {article.sources.length > 0 && (
-          <div className="mt-10 border-t border-border pt-6">
-            <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">
-              Sources
-            </h3>
-            <ul className="space-y-1">
-              {article.sources.map((source) => (
-                <li key={source.url}>
-                  <a
-                    href={source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-brand hover:underline"
-                  >
-                    {source.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {related.length > 0 && (
-          <div className="mt-14">
-            <h2 className="font-display mb-4 text-xl font-extrabold tracking-tight">
-              Related Stories
-            </h2>
-            <div className="grid gap-6 sm:grid-cols-3">
-              {related.map((a) => (
-                <ArticleCard key={a.slug} article={a} />
-              ))}
             </div>
+            <Sources article={article} />
           </div>
-        )}
-      </div>
-    </article>
+        </div>
+      </article>
+      <KeepReading article={article} />
+    </>
   );
 }
 
@@ -649,7 +474,7 @@ function ReasonBlock({ reason }: { reason: Reason }) {
   const imgBlock = (
     <div className="lta-reason-img lta-has-photo">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={reason.photo.src} alt={reason.photo.alt} loading="lazy" />
+      <img src={sizedSrc(reason.photo.src, 900)} alt={reason.photo.alt} loading="lazy" />
     </div>
   );
 
