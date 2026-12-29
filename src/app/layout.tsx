@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { Fraunces, Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { CATEGORIES, TOPICS } from "@/lib/curation";
 import { SITE_URL } from "@/lib/site";
+
+const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-fraunces" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const SITE_TITLE = "Nexoratech — Tech Reviews, News & Buying Guides";
 const SITE_DESCRIPTION =
@@ -47,14 +52,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-          <html lang="en" className="h-full antialiased">
+          <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
               <meta
                   {...({
                       name: "impact-site-verification",
                       value: "4ffb4a51-b060-4881-b970-48c0f6cf229f",
                   } as any)}
                   />
-                <body className="flex min-h-full flex-col bg-background text-foreground">
+                <body>
                         <Script
                                     src="https://www.googletagmanager.com/gtag/js?id=G-JGR2F3W8GV"
                                     strategy="afterInteractive"
@@ -67,8 +72,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                                                                           gtag('config', 'G-JGR2F3W8GV');
                                                                                     `}
                         </Script>
-                        <Header />
-                                <main className="flex-1">{children}</main>
+                        <Header
+                          categories={CATEGORIES.map(({ slug, name }) => ({ slug, name }))}
+                          topics={TOPICS.map(({ slug, name }) => ({ slug, name }))}
+                        />
+                                <main id="main">{children}</main>
                         <Footer />
                 </body>
           </html>

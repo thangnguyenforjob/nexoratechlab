@@ -1,22 +1,24 @@
-"use client";
+import { EMAIL } from "@/lib/curation";
+
+// Paste the form URL from Mailchimp, Beehiiv, Formspree… to collect sign-ups on the page.
+// While it is empty, readers subscribe by sending an email instead.
+const FORM_ACTION = "";
 
 export default function NewsletterForm() {
+  if (!FORM_ACTION) {
+    return (
+      <a className="btn" href={`mailto:${EMAIL}?subject=Subscribe%20me%20to%20the%20Nexoratech%20Briefing`}>
+        Subscribe by email
+      </a>
+    );
+  }
   return (
-    <form
-      className="flex flex-col gap-2"
-      onSubmit={(e) => e.preventDefault()}
-    >
-      <input
-        type="email"
-        placeholder="you@example.com"
-        className="rounded-lg border border-border bg-white px-3 py-2 text-sm outline-none focus:border-brand"
-      />
-      <button
-        type="submit"
-        className="rounded-lg bg-brand px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-      >
-        Subscribe
-      </button>
+    <form className="pill" action={FORM_ACTION} method="post">
+      <label className="sr" htmlFor="newsletter">
+        Email address
+      </label>
+      <input id="newsletter" type="email" name="email" placeholder="you@example.com" autoComplete="email" required />
+      <button className="btn">Subscribe</button>
     </form>
   );
 }

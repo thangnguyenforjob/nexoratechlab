@@ -1,74 +1,50 @@
 import Link from "next/link";
-
-const columns = [
-  {
-    title: "Sections",
-    links: [
-      { label: "Reviews", href: "/reviews" },
-      { label: "Best Picks", href: "/best-picks" },
-      { label: "News", href: "/news" },
-    ],
-  },
-  {
-    title: "Topics",
-    links: [
-      { label: "Laptops", href: "/topics/laptops" },
-      { label: "Phones", href: "/topics/phones" },
-      { label: "Audio", href: "/topics/audio" },
-      { label: "AI Software", href: "/topics/ai-software" },
-      { label: "Lifestyle", href: "/topics/lifestyle" },
-    ],
-  },
-  {
-    title: "About",
-    links: [
-      { label: "About Nexoratech", href: "/about" },
-      { label: "How We Review", href: "/about" },
-      { label: "Contact", href: "/about" },
-    ],
-  },
-];
+import { CATEGORIES, TOPICS } from "@/lib/curation";
+import NewsletterForm from "./NewsletterForm";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-foreground text-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 md:grid-cols-4 lg:px-8">
-        <div className="col-span-2 md:col-span-1">
-          <Link href="/" className="flex items-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.png"
-              alt="Nexora Tech Lab"
-              className="h-12 w-auto invert"
-            />
-          </Link>
-          <p className="mt-3 max-w-xs text-sm text-white/60">
-            Independent tech reviews, buying guides, and news — tested by
-            people who actually use the gear every day.
-          </p>
-        </div>
-        {columns.map((col) => (
-          <div key={col.title}>
-            <h3 className="text-xs font-bold uppercase tracking-wide text-white/50">
-              {col.title}
-            </h3>
-            <ul className="mt-3 space-y-2">
-              {col.links.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-white/75 transition-colors hover:text-white"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+    <footer className="foot">
+      <div className="wrap">
+        <div className="brief">
+          <div>
+            <h2>
+              The Nexoratech <em>Briefing.</em>
+            </h2>
+            <p>The week’s best reviews and buying advice, straight to your inbox. No spam, one email a week.</p>
           </div>
-        ))}
-      </div>
-      <div className="border-t border-white/10 px-4 py-5 text-center text-xs text-white/50 sm:px-6 lg:px-8">
-        © {new Date().getFullYear()} Nexoratechlab.online. All rights reserved.
+          <NewsletterForm />
+        </div>
+        <div className="cols">
+          <div className="about">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Nexora Tech Lab" width={118} height={60} loading="lazy" />
+            <p>Tech reviews, buying guides, and news.</p>
+          </div>
+          <div>
+            <h3>Sections</h3>
+            {CATEGORIES.map((c) => (
+              <Link key={c.slug} href={`/${c.slug}`}>
+                {c.name}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <h3>Topics</h3>
+            {TOPICS.map((t) => (
+              <Link key={t.slug} href={`/topics/${t.slug}`}>
+                {t.name}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <h3>About</h3>
+            <Link href="/about">About Nexoratech</Link>
+            <Link href="/about#how-we-review">How we review</Link>
+            <Link href="/about#contact">Contact</Link>
+          </div>
+        </div>
+        <p className="legal">© {new Date().getFullYear()} Nexoratechlab.online. All rights reserved.</p>
       </div>
     </footer>
   );

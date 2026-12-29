@@ -1,69 +1,111 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import Icon from "./Icons";
+import SearchDialog, { openSearch } from "./Search";
 
-const nav = [
-  { label: "Reviews", href: "/reviews" },
-  { label: "Best Picks", href: "/best-picks" },
-  { label: "News", href: "/news" },
-  { label: "Laptops", href: "/topics/laptops" },
-  { label: "Phones", href: "/topics/phones" },
-  { label: "Audio", href: "/topics/audio" },
-  { label: "AI Software", href: "/topics/ai-software" },
-  { label: "Lifestyle", href: "/topics/lifestyle" },
-];
+type Item = { slug: string; name: string };
 
-export default function Header() {
+export default function Header({ categories, topics }: { categories: Item[]; topics: Item[] }) {
+  const path = usePathname();
+  const [menu, setMenu] = useState(false);
+  const [drop, setDrop] = useState(false);
+  const dropRef = useRef<HTMLDivElement>(null);
+
+  const closeAll = () => {
+    setMenu(false);
+    setDrop(false);
+  };
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (!dropRef.current?.contains(e.target as Node)) setDrop(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setDrop(false);
+      setMenu(false);
+    };
+    const wide = window.matchMedia("(min-width: 1081px)");
+    const onWide = () => setMenu(false);
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menu ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [menu]);
+
+  const link = (href: string, label: string) => (
+    <Link key={href} href={href} onClick={closeAll} aria-current={path === href ? "page" : undefined}>
+      {label}
+    </Link>
+  );
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex shrink-0 items-center">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.png"
-            alt="Nexora Tech Lab"
-            className="h-14 w-auto sm:h-16"
-          />
-        </Link>
-
-        <nav className="hidden flex-1 items-center justify-center gap-7 md:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-semibold text-foreground/80 transition-colors hover:text-brand"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label="Search"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground/70 transition-colors hover:border-brand hover:text-brand"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              className="h-4 w-4"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m21 21-4.3-4.3" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div className="flex gap-5 overflow-x-auto border-t border-border px-4 py-2 text-sm font-semibold text-foreground/70 md:hidden">
-        {nav.map((item) => (
-          <Link key={item.href} href={item.href} className="whitespace-nowrap hover:text-brand">
-            {item.label}
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header className="top">
+        <div className="wrap bar">
+          <Link className="logo" href="/" onClick={closeAll}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Nexora Tech Lab, home" width={118} height={60} />
           </Link>
-        ))}
-      </div>
-    </header>
+          <nav className={menu ? "links open" : "links"} id="menu" aria-label="Main">
+            {categories.map((c) => link(`/${c.slug}`, c.name))}
+            <div className="drop" ref={dropRef}>
+              <button type="button" aria-expanded={drop} aria-controls="topics" onClick={() => setDrop(!drop)}>
+                Topics
+                <Icon name="chevron" />
+              </button>
+              <div className="panel" id="topics">
+                {topics.map((t) => link(`/topics/${t.slug}`, t.name))}
+              </div>
+            </div>
+            {link("/about", "About")}
+          </nav>
+          <div className="tools">
+            <button
+              type="button"
+              className="round"
+              aria-label="Search"
+              onClick={() => {
+                closeAll();
+                openSearch();
+              }}
+            >
+              <Icon name="search" />
+            </button>
+            <Link className="btn small" href="/best-picks">
+              Buying guides
+            </Link>
+            <button
+              type="button"
+              className="round burger"
+              aria-label="Menu"
+              aria-expanded={menu}
+              aria-controls="menu"
+              onClick={() => setMenu(!menu)}
+            >
+              <Icon name={menu ? "close" : "menu"} />
+            </button>
+          </div>
+        </div>
+      </header>
+      <SearchDialog />
+    </>
   );
 }
