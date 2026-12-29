@@ -7,7 +7,7 @@ export const EMAIL = "admin@nexoratechlab.online";
 
 export const HOME = {
   hero: "dyson-pencilvac-review",
-  features: ["tomtoc-review", "samsung-galaxy-s26-ultra-review", "sony-wf-1000xm6-review"],
+  features: ["asus-rog-zephyrus-g14-review", "samsung-galaxy-s26-ultra-review", "sony-wf-1000xm6-review"],
   guide: "best-laptops-2026",
   banner: "insta360-x6-review",
   brands: [
@@ -54,13 +54,12 @@ export const TOPICS: { slug: string; name: string; cover: string; position: stri
   { slug: "audio", name: "Audio", cover: "bose-quietcomfort-2nd-gen-launch", position: "50% 50%", photo: 1 },
   { slug: "ai-software", name: "AI Software", cover: "anthropic-model-hardware-standard-news", position: "45% 50%", photo: 1 },
   { slug: "lifestyle", name: "Lifestyle", cover: "roborock-saros-20-sonic-review", position: "50% 50%" },
-  { slug: "gaming", name: "Gaming", cover: "mannco-store-review", position: "53% 50%" },
+  { slug: "gaming", name: "Gaming", cover: "mmoexp-review", position: "50% 50%", photo: 0 },
 ];
 
 // Which part of a cover stays visible when it is cropped.
 export const FOCUS: Record<string, string> = {
   "insta360-x6-review": "68% 14%",
-  "tomtoc-review": "72% 50%",
   "larq-bottle-purevis-review": "76% 50%",
   "dyson-pencilvac-review": "58% 50%",
   "samsung-galaxy-book6-launch": "22% 50%",
